@@ -154,6 +154,8 @@ pub struct Slirp {
     /// Echo replies from real hosts, produced by the ping threads.
     icmp_replies: Receiver<(Ipv4Addr, Vec<u8>)>,
     icmp_sender: Sender<(Ipv4Addr, Vec<u8>)>,
+    /// How long unacknowledged data waits before it is sent again.
+    rto: Duration,
 }
 
 impl Slirp {
@@ -168,6 +170,7 @@ impl Slirp {
             dns_server: parse_resolver(),
             icmp_replies,
             icmp_sender,
+            rto: TCP_RTO,
         }
     }
 
@@ -204,6 +207,7 @@ impl Slirp {
 
     pub fn poll(&mut self) -> Vec<Vec<u8>> {
         let keys: Vec<FlowKey> = self.flows.keys().copied().collect();
+        let rto = self.rto;
         // (key, flags, payload, seq, ack)
         let mut specs: Vec<(FlowKey, u8, Vec<u8>, u32, u32)> = Vec::new();
         let mut remove = Vec::new();
@@ -270,7 +274,7 @@ impl Slirp {
                 // lost on the way (no buffer free, guest busy) and nothing
                 // else would ever send it again.
                 let outstanding = flow.send_seq != flow.acked;
-                if outstanding && flow.last_progress.elapsed() >= TCP_RTO {
+                if outstanding && flow.last_progress.elapsed() >= rto {
                     if crate::env_flag!("SERIALS_TRACE_NET") {
                         eprintln!(
                             "slirp: retransmit to guest from {} ({} bytes unacked)",
@@ -1202,9 +1206,15 @@ mod tests {
     fn unacknowledged_data_is_resent_after_a_timeout() {
         use std::io::Write;
         let mut c = connected();
+        // No timeout while the original data is collected: a slow machine
+        // must not turn a late poll into a retransmission.
+        c.slirp.rto = Duration::from_secs(3600);
         c.peer.write_all(&[5u8; 3000]).unwrap();
-        let mut first = Vec::new();
-        for _ in 0..40 {
+        let mut first: Vec<Vec<u8>> = Vec::new();
+        let start = Instant::now();
+        while first.iter().map(|f| parse_tcp(f).3.len()).sum::<usize>() < 3000
+            && start.elapsed() < Duration::from_secs(10)
+        {
             first.extend(c.slirp.poll());
             std::thread::sleep(Duration::from_millis(5));
         }
@@ -1217,6 +1227,7 @@ mod tests {
             .collect();
         assert_eq!(original.iter().map(|(_, n)| n).sum::<usize>(), 3000);
         // No acknowledgement: after the timeout the same data is sent again.
+        c.slirp.rto = TCP_RTO;
         std::thread::sleep(TCP_RTO + Duration::from_millis(50));
         let again = c.slirp.poll();
         assert!(!again.is_empty(), "nothing was retransmitted");
@@ -1280,6 +1291,8 @@ mod tests {
         let mut out = Vec::new();
         c.slirp
             .handle_tcp(guest, Ipv4Addr::LOCALHOST, &ack, &mut out);
+        // Nothing is resent however long the polling takes on a slow machine.
+        c.slirp.rto = Duration::from_secs(3600);
         c.peer.write_all(&vec![5u8; 20_000]).unwrap();
         let mut sent = 0;
         for _ in 0..20 {
