@@ -648,9 +648,9 @@ dependencies = [
 
 [[package]]
 name = "hadris-io"
-version = "3.0.0-rc.3"
+version = "3.0.0-rc.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1564c55ee51215a301c68bb2bddd00db0d256d64acfa9574263dda5f148238ac"
+checksum = "83d800ea8ade8e7ea462a2d4197e96e3576031a0798c1b7d657bf53f9b580299"
 dependencies = [
  "embedded-io",
  "embedded-io-async",
@@ -711,9 +711,9 @@ dependencies = [
 
 [[package]]
 name = "hadris-storage"
-version = "3.0.0-rc.3"
+version = "3.0.0-rc.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60c516e00733aefd8a35453c763063b082082e41c96b9a6589327ab46e8d4632"
+checksum = "da288c707dc448d20190f32b807100fa51697d810e6ccd5efe6060619eec6db0"
 dependencies = [
  "hadris-io",
  "hadris-macros",

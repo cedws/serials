@@ -20,7 +20,7 @@ cab = "0.6"
 clap = { version = "4", features = ["derive", "env"] }
 hadris-fs = "=3.0.0-rc.3"
 hadris-iso = "=3.0.0-rc.3"
-hadris-storage = "=3.0.0-rc.3"
+hadris-storage = "=3.0.0-rc.4"
 hadris-udf = { version = "=3.0.0-rc.3", features = ["bridge"] }
 indicatif = "0.18"
 quick-xml = "0.42"
