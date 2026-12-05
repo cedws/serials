@@ -754,9 +754,9 @@ impl Xhci {
         let input = input & !0xf;
         let control: [u32; 2] = Self::read_u32s(mem, input);
         let input_slot: [u32; 8] = Self::read_u32s(mem, input + 32);
-        for dci in 2..32 {
+        for (dci, endpoint) in slot.endpoints.iter_mut().enumerate().skip(2) {
             if control[0] & (1 << dci) != 0 {
-                slot.endpoints[dci] = Endpoint::default();
+                *endpoint = Endpoint::default();
                 let mut ctx: [u32; 5] = Self::read_u32s(mem, context + 32 * dci as u64);
                 ctx[0] &= !7;
                 Self::write_u32s(mem, context + 32 * dci as u64, &ctx);
@@ -764,7 +764,7 @@ impl Xhci {
             if control[1] & (1 << dci) != 0 {
                 let mut ctx: [u32; 8] = Self::read_u32s(mem, input + 32 + 32 * dci as u64);
                 ctx[0] = (ctx[0] & !7) | EP_RUNNING;
-                slot.endpoints[dci] = Endpoint {
+                *endpoint = Endpoint {
                     state: EP_RUNNING,
                     ring: Ring::new(u64::from(ctx[2]) | (u64::from(ctx[3]) << 32)),
                     context: context + 32 * dci as u64,
