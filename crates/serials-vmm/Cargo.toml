@@ -1,0 +1,15 @@
+[package]
+name = "serials"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+applevisor = "1.0"
+applevisor-sys = "1.0"
+serials-display = { path = "../serials-display" }
+serials-installer = { path = "../serials-installer" }
+libc = "0.2"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+socket2 = "0.6"
+vm-fdt = "0.3"

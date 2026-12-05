@@ -1,0 +1,25 @@
+# Build outputs
+**/target/
+/result
+/result-*
+
+# Scratch and generated files
+*.log
+*.pid
+.DS_Store
+
+# Editor state
+**/.idea/
+**/.vscode/
+
+# Local VM assets: firmware, media, drivers and launcher logs
+/vm/
+
+# VM bundles, disk images and firmware are machine-specific
+*.serials/
+*.hdd/
+*.hds/
+*.iso
+*.dmg
+*.img
+*.fd

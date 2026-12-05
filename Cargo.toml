@@ -1,0 +1,14 @@
+[workspace]
+members = [
+    "crates/serials-display",
+    "crates/serials-vmm",
+    "crates/serials-installer",
+    "crates/serials-media",
+    "xtask",
+]
+resolver = "2"
+
+default-members = ["crates/serials-vmm"]
+
+[profile.release]
+panic = "abort"

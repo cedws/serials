@@ -1,0 +1,12 @@
+[env]
+DEVELOPER_DIR = { value = "/Applications/Xcode.app/Contents/Developer", force = true }
+SDKROOT = { value = "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk", force = true }
+
+[alias]
+xtask = "run --locked --package xtask --"
+
+# Apple's compiler links the signed VMM. Nix's compiler wrapper would link its
+# own libiconv into the hardened binary and library validation would reject
+# it at startup.
+[target.aarch64-apple-darwin]
+linker = "/usr/bin/clang"

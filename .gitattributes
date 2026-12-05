@@ -1,0 +1,5 @@
+# Driver payloads are binary fixtures; do not diff them.
+*.inf binary
+*.sys binary
+*.cat binary
+*.aml binary

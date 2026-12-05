@@ -1,0 +1,18 @@
+[package]
+name = "serials-display"
+version = "0.1.0"
+edition = "2024"
+description = "The guest display window: IOSurface frames on a layer-backed view, plus Mac keyboard and pointer input"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+objc2-foundation = "0.3"
+objc2-io-surface = "0.3"
+objc2-quartz-core = "0.3"
+libc = "0.2"

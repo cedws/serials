@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unattend xmlns="urn:schemas-microsoft-com:unattend"
+          xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE"
+      processorArchitecture="arm64" publicKeyToken="31bf3856ad364e35"
+      language="neutral" versionScope="nonSxS">
+      <SetupUILanguage><UILanguage>en-US</UILanguage></SetupUILanguage>
+      <InputLocale>en-US</InputLocale>
+      <SystemLocale>en-US</SystemLocale>
+      <UILanguage>en-US</UILanguage>
+      <UserLocale>en-US</UserLocale>
+    </component>
+
+    <component name="Microsoft-Windows-Setup"
+      processorArchitecture="arm64" publicKeyToken="31bf3856ad364e35"
+      language="neutral" versionScope="nonSxS">
+      <DiskConfiguration>
+        <Disk wcm:action="add">
+          <DiskID>{{DISK_ID}}</DiskID>
+          <WillWipeDisk>true</WillWipeDisk>
+          <CreatePartitions>
+            <CreatePartition wcm:action="add">
+              <Order>1</Order><Type>EFI</Type><Size>100</Size>
+            </CreatePartition>
+            <CreatePartition wcm:action="add">
+              <Order>2</Order><Type>MSR</Type><Size>16</Size>
+            </CreatePartition>
+            <CreatePartition wcm:action="add">
+              <Order>3</Order><Type>Primary</Type><Extend>true</Extend>
+            </CreatePartition>
+          </CreatePartitions>
+          <ModifyPartitions>
+            <ModifyPartition wcm:action="add">
+              <Order>1</Order><PartitionID>1</PartitionID>
+              <Format>FAT32</Format><Label>System</Label>
+            </ModifyPartition>
+            <ModifyPartition wcm:action="add">
+              <Order>2</Order><PartitionID>2</PartitionID>
+            </ModifyPartition>
+            <ModifyPartition wcm:action="add">
+              <Order>3</Order><PartitionID>3</PartitionID>
+              <Format>NTFS</Format><Label>Windows</Label>
+            </ModifyPartition>
+          </ModifyPartitions>
+        </Disk>
+        <WillShowUI>OnError</WillShowUI>
+      </DiskConfiguration>
+      {{IMAGE_INSTALL}}
+      <UserData>
+        <AcceptEula>true</AcceptEula>
+        {{PRODUCT_KEY}}
+      </UserData>
+    </component>
+  </settings>
+
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-Shell-Setup"
+      processorArchitecture="arm64" publicKeyToken="31bf3856ad364e35"
+      language="neutral" versionScope="nonSxS">
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+      <UserAccounts>
+        <LocalAccounts>
+          <LocalAccount wcm:action="add">
+            <Name>serials</Name>
+            <Group>Administrators</Group>
+            <Password>
+              <Value>serials</Value>
+              <PlainText>true</PlainText>
+            </Password>
+          </LocalAccount>
+        </LocalAccounts>
+      </UserAccounts>
+      <AutoLogon>
+        <Username>serials</Username>
+        <Password>
+          <Value>serials</Value>
+          <PlainText>true</PlainText>
+        </Password>
+        <Enabled>true</Enabled>
+        <LogonCount>2</LogonCount>
+      </AutoLogon>
+      <FirstLogonCommands>
+        <SynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Description>Install drivers from serials tools media</Description>
+          <CommandLine>cmd /c for %d in (D E F G H I J K L M N O P Q R S T U V W X Y Z) do @if exist %d:\serials-tools.tag if exist %d:\Drivers pnputil /add-driver %d:\Drivers\*.inf /subdirs /install</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Description>Write boot files to this disk's own ESP</Description>
+          <CommandLine>powershell -NoProfile -ExecutionPolicy Bypass -Command "$c = Get-Partition -DriveLetter C; $e = Get-Partition -DiskNumber $c.DiskNumber | Where-Object Type -eq 'System' | Select-Object -First 1; $e | Add-PartitionAccessPath -AccessPath 'S:\'; bcdboot C:\Windows /s S: /f UEFI; $e | Remove-PartitionAccessPath -AccessPath 'S:\'"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <Description>Try EMS on the current entry</Description>
+          <CommandLine>cmd /c "echo RUN: bcdedit /ems {current} on &gt;&gt; C:\serials-setup.log &amp; bcdedit /ems {current} on &gt;&gt; C:\serials-setup.log 2&gt;&amp;1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>4</Order>
+          <Description>Try EMS via /set</Description>
+          <CommandLine>cmd /c "echo RUN: bcdedit /set {current} ems on &gt;&gt; C:\serials-setup.log &amp; bcdedit /set {current} ems on &gt;&gt; C:\serials-setup.log 2&gt;&amp;1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>5</Order>
+          <Description>Enable boot manager EMS</Description>
+          <CommandLine>cmd /c "echo RUN: bcdedit /bootems {bootmgr} on &gt;&gt; C:\serials-setup.log &amp; bcdedit /bootems {bootmgr} on &gt;&gt; C:\serials-setup.log 2&gt;&amp;1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>6</Order>
+          <Description>Stop auto-repair after unclean stops</Description>
+          <CommandLine>cmd /c "echo RUN: bcdedit /set {default} recoveryenabled No &gt;&gt; C:\serials-setup.log &amp; bcdedit /set {default} recoveryenabled No &gt;&gt; C:\serials-setup.log 2&gt;&amp;1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>7</Order>
+          <Description>Ignore boot failures</Description>
+          <CommandLine>cmd /c "echo RUN: bcdedit /set {default} bootstatuspolicy IgnoreAllFailures &gt;&gt; C:\serials-setup.log &amp; bcdedit /set {default} bootstatuspolicy IgnoreAllFailures &gt;&gt; C:\serials-setup.log 2&gt;&amp;1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>8</Order>
+          <Description>Dump boot entries and devices for the host to read</Description>
+          <CommandLine>cmd /c "bcdedit /enum all &gt; C:\serials-bcd.log 2&gt;&amp;1 &amp; pnputil /enum-devices &gt; C:\serials-devices.log 2&gt;&amp;1"</CommandLine>
+        </SynchronousCommand>
+      </FirstLogonCommands>
+    </component>
+  </settings>
+</unattend>

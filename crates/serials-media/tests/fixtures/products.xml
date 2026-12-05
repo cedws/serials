@@ -1,0 +1,88 @@
+<MCT>
+  <Catalogs>
+    <Catalog version="2.0">
+      <PublishedMedia id="" release="">
+        <Files>
+          <File id="">
+            <FileName>26100.1.240101-0000.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>Core</Edition>
+            <Architecture>x64</Architecture>
+            <Size>1000000</Size>
+            <Sha1>1111111111111111111111111111111111111111</Sha1>
+            <FilePath>https://example.invalid/esd/consumer-x64-en-us.esd</FilePath>
+            <Key />
+            <Architecture_Loc>%ARCH_64%</Architecture_Loc>
+            <Edition_Loc>%BASE%</Edition_Loc>
+            <IsRetailOnly>False</IsRetailOnly>
+          </File>
+          <File id="">
+            <FileName>26100.1.240101-0000.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>Professional</Edition>
+            <Architecture>x64</Architecture>
+            <Size>1000000</Size>
+            <Sha1>1111111111111111111111111111111111111111</Sha1>
+            <FilePath>https://example.invalid/esd/consumer-x64-en-us.esd</FilePath>
+            <Key />
+            <Architecture_Loc>%ARCH_64%</Architecture_Loc>
+            <Edition_Loc>%PRO%</Edition_Loc>
+            <IsRetailOnly>False</IsRetailOnly>
+          </File>
+          <File id="">
+            <FileName>26100.1.240101-0000.ge_release_svc_refresh_CLIENTBUSINESS_RET_x64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>Enterprise</Edition>
+            <Architecture>x64</Architecture>
+            <Size>1200000</Size>
+            <Sha1>2222222222222222222222222222222222222222</Sha1>
+            <FilePath>https://example.invalid/esd/business-x64-en-us.esd</FilePath>
+            <Key />
+            <Architecture_Loc>%ARCH_64%</Architecture_Loc>
+            <Edition_Loc>%ENT%</Edition_Loc>
+            <IsRetailOnly>True</IsRetailOnly>
+          </File>
+          <File id="">
+            <FileName>26100.1.240101-0000.ge_release_svc_refresh_CLIENTCONSUMER_RET_arm64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>Core</Edition>
+            <Architecture>ARM64</Architecture>
+            <Size>900000</Size>
+            <Sha1>3333333333333333333333333333333333333333</Sha1>
+            <FilePath>https://example.invalid/esd/consumer-arm64-en-us.esd</FilePath>
+            <Key />
+            <Architecture_Loc>%ARCH_ARM64%</Architecture_Loc>
+            <Edition_Loc>%BASE%</Edition_Loc>
+            <IsRetailOnly>False</IsRetailOnly>
+          </File>
+        </Files>
+        <Languages>
+          <Language LanguageCode="default">
+            <BASE>Windows 11 Home</BASE>
+            <PRO>Windows 11 Pro</PRO>
+            <ENT>Windows 11 Enterprise</ENT>
+            <ARCH_64>64-bit (x64)</ARCH_64>
+            <ARCH_ARM64>64-bit (ARM64)</ARCH_ARM64>
+          </Language>
+          <Language LanguageCode="en-us">
+            <BASE>Windows 11 Home</BASE>
+            <PRO>Windows 11 Pro</PRO>
+            <ENT>Windows 11 Enterprise</ENT>
+            <ARCH_64>64-bit (x64)</ARCH_64>
+            <ARCH_ARM64>64-bit (ARM64)</ARCH_ARM64>
+          </Language>
+        </Languages>
+        <EULAs>
+          <EULA>
+            <LanguageCode>en-us</LanguageCode>
+            <URL>https://example.invalid/eula.rtf</URL>
+          </EULA>
+        </EULAs>
+      </PublishedMedia>
+    </Catalog>
+  </Catalogs>
+</MCT>
